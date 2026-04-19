@@ -37,6 +37,7 @@ class ViewSalle(ctk.CTk):
         self.btn_supprimer.grid(row=0, column=2, padx=10, pady=5)
         self.btn_rechercher = ctk.CTkButton(self.cadreActions, text="Rechercher")
         self.btn_rechercher.grid(row=0, column=3, padx=10, pady=5)
+        self.btn_modifier.configure(command=self.modifier_salle)
     def ajouter_salle(self):
         salle = Salle(
             self.entry_code.get(),
@@ -47,3 +48,14 @@ class ViewSalle(ctk.CTk):
         resultat, message = self.service_salle.ajouter_salle(salle)
         messagebox.showinfo("Information", message)
         self.btn_ajouter.configure(command=self.ajouter_salle)
+    def modifier_salle(self):
+        salle = Salle(
+            self.entry_code.get(),
+            self.entry_libelle.get(),
+            self.entry_type.get(),
+            self.entry_capacite.get()
+        )
+
+        resultat, message = self.service_salle.modifier_salle(salle)
+        messagebox.showinfo("Information", message)
+    
