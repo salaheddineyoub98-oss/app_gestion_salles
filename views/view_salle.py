@@ -38,6 +38,7 @@ class ViewSalle(ctk.CTk):
         self.btn_rechercher = ctk.CTkButton(self.cadreActions, text="Rechercher")
         self.btn_rechercher.grid(row=0, column=3, padx=10, pady=5)
         self.btn_modifier.configure(command=self.modifier_salle)
+        self.btn_supprimer.configure(command=self.supprimer_salle)
     def ajouter_salle(self):
         salle = Salle(
             self.entry_code.get(),
@@ -58,4 +59,8 @@ class ViewSalle(ctk.CTk):
 
         resultat, message = self.service_salle.modifier_salle(salle)
         messagebox.showinfo("Information", message)
-    
+    def supprimer_salle(self):
+        code = self.entry_code.get()
+        self.service_salle.supprimer_salle(code)
+        messagebox.showinfo("Information", "Salle supprimee avec succs")
+        
