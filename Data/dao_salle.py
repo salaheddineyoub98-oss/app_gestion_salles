@@ -26,4 +26,15 @@ class DataSalle:
 
         curseur.close()
         connexion.close()
-    
+    def update_salle(self, salle):
+        connexion = self.get_connection()
+        curseur = connexion.cursor()
+
+        requete = "UPDATE salle SET libelle=%s, type=%s, capacite=%s WHERE code=%s"
+        valeurs = (salle.libelle, salle.type, salle.capacite, salle.code)
+
+        curseur.execute(requete, valeurs)
+        connexion.commit()
+
+        curseur.close()
+        connexion.close()
