@@ -1,24 +1,17 @@
-from Data.dao_salle import DataSalle
+from services.services_salle import ServiceSalle
 from models.salle import Salle
 
-dao = DataSalle()
 
-conn = dao.get_connection()
-print("Connexion OK")
-conn.close()
-
-s = Salle("A1", "Salle 250", "Lab", 30)
-dao.insert_salle(s)
-
+service = ServiceSalle()
+s = Salle("C1", "Salle test", "Lab", 20)
+res, msg = service.ajouter_salle(s)
+print(msg)
 s.libelle = "Salle modifiee"
-dao.update_salle(s)
-
-res = dao.get_salle("A1")
-if res:
-    res.afficher_infos()
-
-liste = dao.get_salles()
-for x in liste:
+res, msg = service.modifier_salle(s)
+print(msg)
+salle = service.rechercher_salle("C1")
+if salle:
+    salle.afficher_infos()
+for x in service.recuperer_salles():
     x.afficher_infos()
-
-dao.delete_salle("A1")
+service.supprimer_salle("C1")
