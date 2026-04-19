@@ -9,3 +9,5 @@ class ServiceSalle:
 
         if int(salle.capacite) < 1:
             return False, "La capacite doit etre superieure ou egale a 1"
+        self.dao_salle.insert_salle(salle)
+        return True,"salle ajoute succes"
