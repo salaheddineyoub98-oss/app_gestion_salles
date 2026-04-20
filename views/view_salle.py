@@ -83,6 +83,7 @@ class ViewSalle(ctk.CTk):
         code = self.entry_code.get()
         self.service_salle.supprimer_salle(code)
         messagebox.showinfo("Information", "Salle supprimee avec succs")
+        self.lister_salles()
     def rechercher_salle(self):
         code = self.entry_code.get()
         salle = self.service_salle.rechercher_salle(code)
