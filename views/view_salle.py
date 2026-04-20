@@ -57,6 +57,7 @@ class ViewSalle(ctk.CTk):
         self.treeList.column("type", width=100)
         self.treeList.column("capacite", width=100)
         self.treeList.pack(expand=True, fill="both", padx=10, pady=10)
+        self.lister_salles()
     def ajouter_salle(self):
         salle = Salle(
             self.entry_code.get(),
@@ -67,6 +68,7 @@ class ViewSalle(ctk.CTk):
         resultat, message = self.service_salle.ajouter_salle(salle)
         messagebox.showinfo("Information", message)
         self.btn_ajouter.configure(command=self.ajouter_salle)
+        self.lister_salles()
     def modifier_salle(self):
         salle = Salle(
             self.entry_code.get(),
