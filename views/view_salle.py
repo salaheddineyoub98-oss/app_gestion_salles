@@ -76,9 +76,9 @@ class ViewSalle(ctk.CTk):
             self.entry_type.get(),
             self.entry_capacite.get()
         )
-
         resultat, message = self.service_salle.modifier_salle(salle)
         messagebox.showinfo("Information", message)
+        self.lister_salles()
     def supprimer_salle(self):
         code = self.entry_code.get()
         self.service_salle.supprimer_salle(code)
